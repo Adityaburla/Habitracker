@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'dashboard_page.dart';
 import 'signup_page.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -104,12 +105,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton(
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'Logged in as ${name.text.trim()}',
+                              Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                  builder: (_) => DashboardPage(
+                                    initialName: name.text.trim(),
                                   ),
                                 ),
+                                (_) => false,
                               );
                             }
                           },

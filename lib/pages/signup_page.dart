@@ -1,23 +1,6 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const HabitTrackerApp());
-
-class HabitTrackerApp extends StatelessWidget {
-  const HabitTrackerApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'HabitTracker',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF8FAF9),
-      ),
-      home: SignUpScreen(),
-    );
-  }
-}
+import 'dashboard_page.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -47,8 +30,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   void _createAccount() {
-    debugPrint(
-      'Account details: ${_firstName.text} | ${_middleName.text} | ${_lastName.text}',
+    final firstName = _firstName.text.trim();
+    if (firstName.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter your first name')),
+      );
+      return;
+    }
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) => DashboardPage(initialName: firstName),
+      ),
+      (_) => false,
     );
   }
 
@@ -219,7 +212,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           style: TextStyle(fontSize: 14, color: mutedColor),
         ),
         GestureDetector(
-          onTap: () {},
+        onTap: () => Navigator.of(context).pop(),
           child: const Text(
             'Sign in',
             style: TextStyle(
