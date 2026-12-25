@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'italic_text_theme.dart';
 import 'pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
@@ -15,9 +16,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF0F0DE),
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF257B58)),
         fontFamily: 'OpenSans',
-        textTheme: ThemeData.light().textTheme.apply(
-          fontFamily: 'OpenSans',
-        ),
+        textTheme: italicTextTheme(ThemeData.light().textTheme),
       ),
       home: const SplashPage(),
     );

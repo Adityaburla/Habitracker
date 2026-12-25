@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../auth_session.dart';
+import 'dashboard_page.dart';
 import 'onboarding_page.dart';
 
 class SplashPage extends StatefulWidget {
@@ -39,12 +41,17 @@ class _SplashPageState extends State<SplashPage>
 
     _controller.forward();
 
-    _timer = Timer(const Duration(milliseconds: 2500), () {
+    _timer = Timer(const Duration(milliseconds: 2500), () async {
+      if (!mounted) return;
+
+      final savedName = await AuthSession.restoreUserName();
       if (!mounted) return;
 
       Navigator.of(context).pushReplacement(
         PageRouteBuilder<void>(
-          pageBuilder: (_, _, _) => const OnboardingPage(),
+          pageBuilder: (_, _, _) => savedName == null
+              ? const OnboardingPage()
+              : DashboardPage(initialName: savedName),
           transitionDuration: const Duration(milliseconds: 450),
           transitionsBuilder: (_, animation, _, child) {
             return FadeTransition(opacity: animation, child: child);

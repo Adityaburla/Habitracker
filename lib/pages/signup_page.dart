@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../auth_session.dart';
 import 'dashboard_page.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
-  void _createAccount() {
+  Future<void> _createAccount() async {
     final firstName = _firstName.text.trim();
     if (firstName.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -37,10 +38,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       );
       return;
     }
+    await AuthSession.save(firstName);
+    if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(
-        builder: (_) => DashboardPage(initialName: firstName),
-      ),
+      MaterialPageRoute(builder: (_) => DashboardPage(initialName: firstName)),
       (_) => false,
     );
   }
@@ -212,7 +213,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           style: TextStyle(fontSize: 14, color: mutedColor),
         ),
         GestureDetector(
-        onTap: () => Navigator.of(context).pop(),
+          onTap: () => Navigator.of(context).pop(),
           child: const Text(
             'Sign in',
             style: TextStyle(

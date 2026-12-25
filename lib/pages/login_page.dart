@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../auth_session.dart';
+
 import 'dashboard_page.dart';
 import 'signup_page.dart';
 
@@ -18,6 +20,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final name = TextEditingController();
   final password = TextEditingController();
   bool hidePassword = true;
+  bool isLoggingIn = false;
+
+  Future<void> _logIn() async {
+    if (!formKey.currentState!.validate() || isLoggingIn) return;
+    setState(() => isLoggingIn = true);
+    final userName = name.text.trim();
+    await AuthSession.save(userName);
+    if (!mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => DashboardPage(initialName: userName)),
+      (_) => false,
+    );
+  }
 
   @override
   void dispose() {
@@ -103,18 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              Navigator.of(context).pushAndRemoveUntil(
-                                MaterialPageRoute(
-                                  builder: (_) => DashboardPage(
-                                    initialName: name.text.trim(),
-                                  ),
-                                ),
-                                (_) => false,
-                              );
-                            }
-                          },
+                          onPressed: _logIn,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: teal,
                             foregroundColor: Colors.black,
@@ -123,13 +127,20 @@ class _LoginScreenState extends State<LoginScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text(
-                            'Log in',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
+                          child: isLoggingIn
+                              ? const SizedBox.square(
+                                  dimension: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Text(
+                                  'Log in',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
                         ),
                       ),
                     ],

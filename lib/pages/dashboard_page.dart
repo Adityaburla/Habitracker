@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../italic_text_theme.dart';
+
 const cream = Color(0xFFEAECD9);
 const mint = Color(0xFF89CBA8);
 const green = Color(0xFF3D7456);
@@ -133,10 +135,10 @@ class _DashboardPageState extends State<DashboardPage> {
       try {
         final data = jsonDecode(saved) as Map<String, dynamic>;
         name = data['name'] as String? ?? name;
-        loadedHabits = (data['habits'] as List<dynamic>)
+        loadedHabits = (data['habits'] as List<dynamic>? ?? const [])
             .map((item) => Habit.fromJson(item as Map<String, dynamic>))
             .toList();
-        loadedGoals = (data['goals'] as List<dynamic>)
+        loadedGoals = (data['goals'] as List<dynamic>? ?? const [])
             .map(
               (item) => Goal(
                 (item as Map<String, dynamic>)['name'] as String,
@@ -144,6 +146,16 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             )
             .toList();
+        // A fresh or partially saved profile should still open with a useful
+        // dashboard instead of empty cards and charts.
+        if (loadedHabits.isEmpty) loadedHabits = sampleHabits();
+        if (loadedGoals.isEmpty) {
+          loadedGoals = [
+            Goal('Finish semester syllabus', .72),
+            Goal('30-day study streak', .40),
+            Goal('Complete daily habits', .58),
+          ];
+        }
       } on Object {
         // Use the starter data if saved data is unreadable.
       }
@@ -192,7 +204,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
     return Theme(
       data: theme.copyWith(
-        textTheme: theme.textTheme.apply(fontFamily: 'OpenSans'),
+        textTheme: italicTextTheme(theme.textTheme),
       ),
       child: Scaffold(
         key: scaffoldKey,
@@ -325,7 +337,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       const SizedBox(height: 18),
       panel(
-        'Weekly Progress',
+        "Today's Habits",
         Column(
           children: [
             for (final habit in habits.take(4)) ...[
