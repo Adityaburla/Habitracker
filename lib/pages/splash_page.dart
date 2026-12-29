@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../auth_session.dart';
+import '../services/auth_session.dart';
 import 'dashboard_page.dart';
 import 'onboarding_page.dart';
 

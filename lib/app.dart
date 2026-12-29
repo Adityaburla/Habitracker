@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'italic_text_theme.dart';
 import 'pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
@@ -16,9 +15,32 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF0F0DE),
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF257B58)),
         fontFamily: 'OpenSans',
-        textTheme: italicTextTheme(ThemeData.light().textTheme),
+        textTheme: _italicTextTheme(ThemeData.light().textTheme),
       ),
       home: const SplashPage(),
     );
   }
+}
+
+TextTheme _italicTextTheme(TextTheme source) {
+  TextStyle? italic(TextStyle? style) =>
+      style?.copyWith(fontFamily: 'OpenSans', fontStyle: FontStyle.italic);
+
+  return source.copyWith(
+    displayLarge: italic(source.displayLarge),
+    displayMedium: italic(source.displayMedium),
+    displaySmall: italic(source.displaySmall),
+    headlineLarge: italic(source.headlineLarge),
+    headlineMedium: italic(source.headlineMedium),
+    headlineSmall: italic(source.headlineSmall),
+    titleLarge: italic(source.titleLarge),
+    titleMedium: italic(source.titleMedium),
+    titleSmall: italic(source.titleSmall),
+    bodyLarge: italic(source.bodyLarge),
+    bodyMedium: italic(source.bodyMedium),
+    bodySmall: italic(source.bodySmall),
+    labelLarge: italic(source.labelLarge),
+    labelMedium: italic(source.labelMedium),
+    labelSmall: italic(source.labelSmall),
+  );
 }

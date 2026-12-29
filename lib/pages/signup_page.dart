@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../auth_session.dart';
+import '../services/auth_session.dart';
 import 'dashboard_page.dart';
 
 class SignUpScreen extends StatefulWidget {
