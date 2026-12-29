@@ -44,7 +44,7 @@ class HomeView extends StatelessWidget {
       Text(
         '$greeting, $name',
         style: const TextStyle(
-          fontSize: 23,
+          fontSize: 24,
           fontWeight: FontWeight.bold,
           color: _ink,
         ),
@@ -73,6 +73,9 @@ class HomeView extends StatelessWidget {
       _panel(
         "Today's Habits",
         Column(children: [for (final h in habits.take(4)) _habit(h)]),
+        action: habits.length > 4
+            ? TextButton(onPressed: onHabits, child: const Text('View all'))
+            : null,
       ),
       const SizedBox(height: 16),
       _panel('Weekly Progress', _chart(habits, onChartDay)),
@@ -145,7 +148,7 @@ class ProgressView extends StatelessWidget {
     children: [
       const Text(
         'Progress',
-        style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
       ),
       Text('$doneToday habits completed today · $streak day streak'),
       const SizedBox(height: 16),
@@ -176,7 +179,7 @@ class CalendarView extends StatelessWidget {
     children: [
       const Text(
         'Calendar',
-        style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
       ),
       CalendarDatePicker(
         initialDate: date,
@@ -223,7 +226,7 @@ class ProfileView extends StatelessWidget {
     children: [
       const Text(
         'Profile',
-        style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
       ),
       _panel(
         'Account',
@@ -247,7 +250,7 @@ class ProfileView extends StatelessWidget {
   );
 }
 
-Widget _panel(String title, Widget child) => Material(
+Widget _panel(String title, Widget child, {Widget? action}) => Material(
   color: Colors.white,
   borderRadius: BorderRadius.circular(18),
   child: Padding(
@@ -255,9 +258,19 @@ Widget _panel(String title, Widget child) => Material(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            if (action != null) action,
+          ],
         ),
         const SizedBox(height: 12),
         child,

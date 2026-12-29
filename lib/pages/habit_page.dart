@@ -54,7 +54,7 @@ class _HabitPageState extends State<HabitPage> {
           const Expanded(
             child: Text(
               'My Habits',
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
             ),
           ),
           FilledButton.icon(

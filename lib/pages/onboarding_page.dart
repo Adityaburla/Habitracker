@@ -155,7 +155,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: navy,
-                            fontSize: 30,
+                            fontSize: 31,
                             height: 1.15,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.7,

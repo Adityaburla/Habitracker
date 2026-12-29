@@ -194,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   static const _heading = TextStyle(
     color: navy,
-    fontSize: 30,
+    fontSize: 31,
     height: 1.15,
     fontWeight: FontWeight.w800,
     letterSpacing: -0.8,

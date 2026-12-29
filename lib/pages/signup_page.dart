@@ -67,7 +67,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           'Create your account',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 28,
+                            fontSize: 29,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.5,
                             color: textColor,
