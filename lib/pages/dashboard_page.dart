@@ -78,7 +78,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ('Morning Workout', '06:00'),
       ('Read 10 Pages', '08:00'),
       ('Practice Coding', '09:15'),
-      ('Sleep Before 11 PM', '08:00'),
+      ('Sleep Before 11 PM', '22:00'),
       ('Drink 8 Glasses of Water', '12:00'),
       ('Meditate', '18:00'),
     ];
