@@ -47,14 +47,14 @@ class _HabitPageState extends State<HabitPage> {
   @override
   Widget build(BuildContext context) => ListView(
     primary: false,
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(14),
     children: [
       Row(
         children: [
           const Expanded(
             child: Text(
               'My Habits',
-              style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
           ),
           FilledButton.icon(
@@ -110,12 +110,12 @@ class _HabitPageState extends State<HabitPage> {
         ? 0
         : (items.where((h) => h.isDone).length * 100 / items.length).round();
     return Padding(
-      padding: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.only(top: 12),
       child: Material(
         color: _mint,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         child: Padding(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -126,7 +126,7 @@ class _HabitPageState extends State<HabitPage> {
                       title,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 17,
+                        fontSize: 15,
                       ),
                     ),
                   ),

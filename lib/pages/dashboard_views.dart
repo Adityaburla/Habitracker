@@ -39,12 +39,12 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     primary: false,
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(14),
     children: [
       Text(
         '$greeting, $name',
         style: const TextStyle(
-          fontSize: 24,
+          fontSize: 21,
           fontWeight: FontWeight.bold,
           color: _ink,
         ),
@@ -53,23 +53,23 @@ class HomeView extends StatelessWidget {
         '$doneToday of $totalHabits habits done today',
         style: const TextStyle(color: _grey),
       ),
-      const SizedBox(height: 16),
-      Row(
-        children: [
-          Expanded(child: _stat('$doneToday/$totalHabits', 'Habits', onHabits)),
-          const SizedBox(width: 12),
-          Expanded(child: _stat('$streak d', 'Streak', onProgress)),
-        ],
-      ),
       const SizedBox(height: 12),
       Row(
         children: [
+          Expanded(child: _stat('$doneToday/$totalHabits', 'Habits', onHabits)),
+          const SizedBox(width: 8),
+          Expanded(child: _stat('$streak d', 'Streak', onProgress)),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
           Expanded(child: _stat('$weeklyPercent%', 'Weekly', onProgress)),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
           Expanded(child: _stat('${goals.length}', 'Goals', onGoals)),
         ],
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: 12),
       _panel(
         "Today's Habits",
         Column(children: [for (final h in habits.take(4)) _habit(h)]),
@@ -77,9 +77,9 @@ class HomeView extends StatelessWidget {
             ? TextButton(onPressed: onHabits, child: const Text('View all'))
             : null,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       _panel('Weekly Progress', _chart(habits, onChartDay)),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       _panel('Study Program', _goals(goals, onEditGoal)),
     ],
   );
@@ -89,13 +89,13 @@ class HomeView extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(11),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               value,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
             ),
             Text(label),
           ],
@@ -144,14 +144,14 @@ class ProgressView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     primary: false,
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(14),
     children: [
       const Text(
         'Progress',
-        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
       ),
       Text('$doneToday habits completed today · $streak day streak'),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       _panel('Weekly Progress', _chart(habits, onChartDay)),
       const SizedBox(height: 16),
       _panel('Study Goals', _goals(goals, onEditGoal)),
@@ -175,11 +175,11 @@ class CalendarView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     primary: false,
-    padding: const EdgeInsets.all(14),
+    padding: const EdgeInsets.all(12),
     children: [
       const Text(
         'Calendar',
-        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
       ),
       CalendarDatePicker(
         initialDate: date,
@@ -222,11 +222,11 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     primary: false,
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(14),
     children: [
       const Text(
         'Profile',
-        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
       ),
       _panel(
         'Account',
@@ -252,9 +252,9 @@ class ProfileView extends StatelessWidget {
 
 Widget _panel(String title, Widget child, {Widget? action}) => Material(
   color: Colors.white,
-  borderRadius: BorderRadius.circular(18),
+  borderRadius: BorderRadius.circular(14),
   child: Padding(
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(14),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -264,7 +264,7 @@ Widget _panel(String title, Widget child, {Widget? action}) => Material(
               child: Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 17,
+                  fontSize: 15,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -272,7 +272,7 @@ Widget _panel(String title, Widget child, {Widget? action}) => Material(
             if (action != null) action,
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         child,
       ],
     ),
@@ -300,7 +300,7 @@ Widget _chart(List<Habit> habits, void Function(DateTime, double) onTap) {
   );
   final total = habits.length < 6 ? 6 : habits.length;
   return SizedBox(
-    height: 120,
+    height: 104,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -316,8 +316,8 @@ Widget _chart(List<Habit> habits, void Function(DateTime, double) onTap) {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Container(
-                width: 28,
-                height: 85 * value,
+                width: 24,
+                height: 72 * value,
                 decoration: BoxDecoration(
                   color: _mint,
                   borderRadius: BorderRadius.circular(7),

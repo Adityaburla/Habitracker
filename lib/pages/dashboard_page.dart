@@ -186,7 +186,7 @@ class _DashboardPageState extends State<DashboardPage> {
       key: scaffoldKey,
       backgroundColor: cream,
       appBar: AppBar(
-        toolbarHeight: 62,
+        toolbarHeight: 56,
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
         elevation: 0,
@@ -283,8 +283,8 @@ class _DashboardPageState extends State<DashboardPage> {
         backgroundColor: Colors.white,
         selectedItemColor: green,
         unselectedItemColor: const Color(0xFF98A0AD),
-        selectedFontSize: 11,
-        unselectedFontSize: 11,
+        selectedFontSize: 10,
+        unselectedFontSize: 10,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.grid_view_outlined),
